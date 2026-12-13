@@ -36,7 +36,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--night);color:var(--cream);font-family:var(--book);font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--book);font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit}
@@ -284,6 +284,131 @@ body{background:#EFE3D0!important;color:#35271D!important}
 @media(max-width:760px){
   .hero{background:radial-gradient(ellipse at 70% 40%,#F8F0E2 0%,#EFE3D0 57%,#E4D0B5 100%)!important}
   .flavour-intro{background:#E5D4BD!important}
+}
+
+
+
+/* MOBILE REBUILD — keep the flavour story legible and the tub fully in frame. */
+@media (max-width:760px){
+  html, body{width:100%;max-width:100%;overflow-x:clip}
+  body{min-width:0}
+  .flavour-experience{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:0 6vw 36px;
+    overflow:visible;
+    position:relative;
+  }
+  .flavour-stage{
+    position:sticky;
+    top:72px;
+    order:0;
+    z-index:7;
+    flex:0 0 auto;
+    width:calc(100% + 12vw);
+    height:clamp(300px, 46svh, 410px);
+    min-height:0;
+    max-height:410px;
+    margin:0 -6vw;
+    padding:8px 0 38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+    background:var(--active-flavour);
+    isolation:isolate;
+    transition:background-color .28s ease,color .28s ease;
+  }
+  .stage-watermark{display:none!important}
+  .stage-product-wrap{
+    width:min(100%, 440px);
+    height:100%;
+    min-height:0;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+  }
+  .stage-product-wrap:after{
+    left:20%;right:20%;bottom:5%;height:20px;
+    filter:blur(17px);opacity:.42;
+  }
+  .stage-tub{
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:440px;
+    max-height:100%;
+    object-fit:contain;
+    object-position:center;
+    margin:0 auto;
+    opacity:1;
+    transform:translateY(0) scale(1.02);
+    filter:drop-shadow(0 15px 17px rgba(0,0,0,.22));
+    transition:opacity .12s ease,transform .12s ease;
+    will-change:opacity,transform;
+    pointer-events:none;
+  }
+  .stage-tub.is-changing{opacity:0;transform:translateY(5px) scale(.99)}
+  .stage-index{
+    left:6vw;right:6vw;bottom:10px;
+    font-size:12px;letter-spacing:.1em;
+    text-shadow:0 1px 5px rgba(0,0,0,.14);
+  }
+  .stage-index span:last-child{font-size:14px}
+  .flavour-copy-list{
+    order:1;
+    width:100%;
+    min-width:0;
+    padding:0;
+    position:relative;
+    z-index:1;
+  }
+  .flavour-chapter{
+    min-width:0;
+    width:100%;
+    min-height:0;
+    height:auto;
+    min-height:clamp(370px, 49svh, 500px);
+    padding:68px 0 76px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    opacity:.48;
+    transform:none;
+    border-bottom:1px solid color-mix(in srgb,var(--active-ink),transparent 76%);
+    transition:opacity .22s ease;
+  }
+  .flavour-chapter.is-active{opacity:1;transform:none}
+  .chapter-number{font-size:16px;margin-bottom:18px}
+  .flavour-chapter h3{
+    width:100%;max-width:100%;
+    font-size:clamp(58px, 13.5vw, 78px);
+    line-height:.84;
+    letter-spacing:-.045em;
+    margin:0 0 23px;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .flavour-chapter p{
+    width:100%;max-width:34rem;
+    font-size:clamp(17px, 4.6vw, 20px);
+    line-height:1.65;
+    margin:0;
+  }
+}
+@media(max-width:390px){
+  .flavour-stage{height:clamp(285px,44svh,360px)}
+  .stage-tub{transform:scale(1);}
+  .flavour-chapter{padding:58px 0 66px;min-height:360px}
+  .flavour-chapter h3{font-size:clamp(55px,13vw,68px)}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .flavour-stage{top:58px;height:70svh;max-height:330px;padding-bottom:32px}
+  .flavour-chapter{min-height:360px;padding:55px 0}
 }
 
 </style>
