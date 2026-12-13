@@ -36,6 +36,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
+html.smer-flavour-snap{scroll-snap-type:y mandatory}
 body{margin:0;background:var(--night);color:var(--cream);font-family:var(--book);font-size:18px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -94,16 +95,17 @@ button{font:inherit}
 .flavour-intro{padding:120px 7vw 72px;text-align:center;background:var(--night-2)}
 .flavour-intro h2{font-size:clamp(84px,9vw,132px);line-height:.78;margin:26px 0 24px}
 .flavour-intro>p:last-child{color:#D9CCBF;font:21px/1.6 var(--book);margin:0}
-.flavour-experience{display:grid;grid-template-columns:minmax(390px,.83fr) minmax(0,1.17fr);gap:2vw;align-items:start;padding:0 5.5vw 35px;background:var(--active-flavour);color:var(--active-ink);transition:background-color .42s cubic-bezier(.2,.75,.2,1),color .42s ease;position:relative;isolation:isolate;--active-flavour:#31513D;--active-accent:#C6D4A9;--active-ink:#F6EBDD}
+.flavour-experience{display:grid;grid-template-columns:minmax(390px,.83fr) minmax(0,1.17fr);gap:2vw;align-items:start;padding:0 5.5vw 35px;background:var(--active-flavour);color:var(--active-ink);transition:background-color .28s cubic-bezier(.2,.75,.2,1),color .28s ease;position:relative;isolation:isolate;--active-flavour:#31513D;--active-accent:#C6D4A9;--active-ink:#F6EBDD}
 .flavour-experience:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(244,235,221,.15) .7px,transparent .9px);background-size:7px 7px;opacity:.13;mix-blend-mode:soft-light}
 .flavour-copy-list{grid-column:1;grid-row:1;padding-top:0}
 .flavour-chapter{min-height:85vh;min-height:max(740px,85vh);padding:76px 0 70px;border-bottom:1px solid color-mix(in srgb,var(--active-ink),transparent 77%);opacity:.38;transform:translateY(12px);transition:opacity .4s,transform .4s;display:flex;flex-direction:column;justify-content:center;position:relative}
+.flavour-chapter{scroll-snap-align:center;scroll-snap-stop:always}
 .flavour-chapter.is-active{opacity:1;transform:translateY(0)}
 .chapter-number{font:600 24px var(--sans);color:var(--active-accent);margin-bottom:14px;letter-spacing:.03em}
 .flavour-chapter h3{font:500 clamp(86px,9.2vw,142px)/.78 var(--display);letter-spacing:-.055em;margin:0 0 26px;color:var(--active-ink);max-width:700px}
 .flavour-chapter h3 em{color:var(--active-accent);font-style:italic}
 .flavour-chapter p{max-width:510px;color:color-mix(in srgb,var(--active-ink),transparent 7%);font:22px/1.72 var(--book);margin:0}
-.flavour-stage{grid-column:2;grid-row:1;position:sticky;top:88px;align-self:start;height:calc(100svh - 88px);min-height:700px;max-height:1080px;width:100%;display:flex;align-items:center;justify-content:center;overflow:visible;isolation:isolate;transition:color .42s ease}
+.flavour-stage{grid-column:2;grid-row:1;position:sticky;top:88px;align-self:start;height:calc(100svh - 88px);min-height:700px;max-height:1080px;width:100%;display:flex;align-items:center;justify-content:center;overflow:visible;isolation:isolate;transition:color .28s ease}
 .stage-watermark{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap;font:italic 600 clamp(130px,17vw,270px)/.8 var(--display);letter-spacing:-.07em;color:var(--active-accent);opacity:.18;z-index:-1;pointer-events:none;transition:color .42s ease}
 .stage-product-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .stage-product-wrap:after{content:'';position:absolute;left:16%;right:16%;bottom:10%;height:40px;background:rgba(0,0,0,.28);filter:blur(27px);border-radius:50%;z-index:-1}
@@ -290,6 +292,7 @@ body{background:#EFE3D0!important;color:#35271D!important}
 
 /* MOBILE REBUILD — keep the flavour story legible and the tub fully in frame. */
 @media (max-width:760px){
+  html{scroll-padding-top:calc(72px + clamp(300px,46svh,410px) + 18px)}
   html, body{width:100%;max-width:100%;overflow-x:clip}
   body{min-width:0}
   .flavour-experience{
@@ -368,6 +371,8 @@ body{background:#EFE3D0!important;color:#35271D!important}
     z-index:1;
   }
   .flavour-chapter{
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
     min-width:0;
     width:100%;
     min-height:0;
@@ -401,16 +406,22 @@ body{background:#EFE3D0!important;color:#35271D!important}
   }
 }
 @media(max-width:390px){
+  html{scroll-padding-top:calc(72px + clamp(285px,44svh,360px) + 18px)}
   .flavour-stage{height:clamp(285px,44svh,360px)}
   .stage-tub{transform:scale(1);}
   .flavour-chapter{padding:58px 0 66px;min-height:360px}
   .flavour-chapter h3{font-size:clamp(55px,13vw,68px)}
 }
 @media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  html{scroll-padding-top:calc(58px + min(70svh,330px) + 18px)}
   .flavour-stage{top:58px;height:70svh;max-height:330px;padding-bottom:32px}
   .flavour-chapter{min-height:360px;padding:55px 0}
 }
 
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;scroll-snap-type:y proximity}
+  .flavour-experience,.flavour-stage,.stage-tub,.flavour-chapter{transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -602,12 +613,14 @@ body{background:#EFE3D0!important;color:#35271D!important}
   let colourTimer = 0;
   let swapTimer = 0;
   let requestToken = 0;
-  const COLOUR_SETTLE_MS = 340;
-  const IMAGE_FADE_MS = 140;
+  let manualSnapInProgress = false;
+  // The tub fade and background transition now run together. The previous
+  // 340ms wait left the old tub on the new colour for too long.
+  const COLOUR_SETTLE_MS = 35;
+  const IMAGE_FADE_MS = 165;
 
   function updateImage(item, index, src) {
     const token = ++requestToken;
-    const cached = preloaded[item.dataset.image];
     const reveal = () => {
       if (token !== requestToken) return;
       stageImage.src = src;
@@ -615,11 +628,15 @@ body{background:#EFE3D0!important;color:#35271D!important}
       stageName.textContent = item.dataset.name.toUpperCase();
       stageCount.textContent = `${String(index + 1).padStart(2, '0')} / 08`;
       watermark.textContent = item.dataset.name.toUpperCase();
-      requestAnimationFrame(() => requestAnimationFrame(() => stageImage.classList.remove('is-changing')));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (token === requestToken) stageImage.classList.remove('is-changing');
+      }));
     };
+    const cached = preloaded[item.dataset.image];
     if (cached && cached.complete && cached.naturalWidth > 0) reveal();
     else {
       const img = new Image();
+      img.decoding = 'async';
       img.onload = reveal;
       img.onerror = reveal;
       img.src = src;
@@ -629,12 +646,11 @@ body{background:#EFE3D0!important;color:#35271D!important}
   function setActive(index, immediate = false) {
     const item = chapters[index];
     if (!item || active === index) return;
-    active = index;
     const nextSrc = imagePaths[item.dataset.image];
     if (!nextSrc) return;
+    active = index;
 
     chapters.forEach((chapter, i) => chapter.classList.toggle('is-active', i === index));
-
     [experience, stage].forEach(node => {
       node.style.setProperty('--active-flavour', item.dataset.bg);
       node.style.setProperty('--active-accent', item.dataset.accent);
@@ -646,14 +662,14 @@ body{background:#EFE3D0!important;color:#35271D!important}
     window.clearTimeout(swapTimer);
     const token = ++requestToken;
 
-    if (immediate || !stageImage.getAttribute('src') || stageImage.getAttribute('src').endsWith(nextSrc)) {
+    if (immediate || !stageImage.getAttribute('src')) {
       stageImage.classList.remove('is-changing');
       updateImage(item, index, nextSrc);
       return;
     }
 
-    // Let the flavour colour lead, then crossfade the tub just after the colour settles.
-    // This keeps the correct flavour/background pairing without the earlier long pause.
+    // Colour and text switch from the same active chapter. The image fades out
+    // almost immediately, swaps from the preloaded asset, then fades back in.
     colourTimer = window.setTimeout(() => {
       if (token !== requestToken) return;
       stageImage.classList.add('is-changing');
@@ -664,37 +680,271 @@ body{background:#EFE3D0!important;color:#35271D!important}
     }, COLOUR_SETTLE_MS);
   }
 
-  if ('IntersectionObserver' in window) {
+  function createChapterObserver() {
+    if (!('IntersectionObserver' in window)) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const mobile = window.matchMedia('(max-width:760px)').matches;
+          const rootStyles = window.getComputedStyle(document.documentElement);
+          const topPad = Number.parseFloat(rootStyles.scrollPaddingTop) || 90;
+          const anchor = mobile ? topPad : (topPad + window.innerHeight) * 0.5;
+          let closest = 0, distance = Infinity;
+          chapters.forEach((chapter, i) => {
+            const rect = chapter.getBoundingClientRect();
+            const point = mobile ? rect.top : rect.top + rect.height * 0.5;
+            const d = Math.abs(point - anchor);
+            if (d < distance) { distance = d; closest = i; }
+          });
+          setActive(closest);
+          ticking = false;
+        });
+      }, {passive:true});
+      return null;
+    }
+
+    const mobile = window.matchMedia('(max-width:760px)').matches;
+    // Mobile chapters snap below the sticky tub, around 80% of the viewport.
+    // Desktop chapters snap to the centre of the copy column.
+    const rootMargin = mobile ? '-64% 0px -5% 0px' : '-35% 0px -35% 0px';
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible[0]) setActive(Number(visible[0].target.dataset.index));
-    }, {rootMargin:'-35% 0px -35% 0px', threshold:[0.08,0.2,0.4,0.6,0.8]});
+      if (visible[0] && !manualSnapInProgress) setActive(Number(visible[0].target.dataset.index));
+    }, {rootMargin, threshold:[0.08,0.2,0.4,0.6,0.8]});
     chapters.forEach(chapter => observer.observe(chapter));
-  } else {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        let closest = 0, distance = Infinity;
-        chapters.forEach((chapter, i) => {
-          const d = Math.abs(chapter.getBoundingClientRect().top - window.innerHeight * .42);
-          if (d < distance) { distance = d; closest = i; }
-        });
-        setActive(closest);
-        ticking = false;
-      });
-    }, {passive:true});
+    return observer;
   }
+
+  let chapterObserver = createChapterObserver();
+  window.addEventListener('resize', () => {
+    if (!('IntersectionObserver' in window)) return;
+    if (chapterObserver) chapterObserver.disconnect();
+    chapterObserver = createChapterObserver();
+  }, {passive:true});
+
+  // One input gesture = one flavour detent. CSS scroll-snap remains the
+  // fallback for scrollbar/keyboard navigation; this controller guarantees
+  // large mouse-wheel and touch gestures cannot jump over several flavours.
+  function snapGeometry() {
+    const mobile = window.matchMedia('(max-width:760px)').matches;
+    const rootStyles = window.getComputedStyle(document.documentElement);
+    const padTop = Number.parseFloat(rootStyles.scrollPaddingTop) || 90;
+    const padBottom = Number.parseFloat(rootStyles.scrollPaddingBottom) || 0;
+    const anchor = mobile ? padTop : (padTop + window.innerHeight - padBottom) * 0.5;
+    return { mobile, anchor };
+  }
+
+  function nearestSnapPoint() {
+    const geometry = snapGeometry();
+    let index = 0;
+    let distance = Infinity;
+    chapters.forEach((chapter, i) => {
+      const rect = chapter.getBoundingClientRect();
+      const point = geometry.mobile ? rect.top : rect.top + rect.height * 0.5;
+      const current = Math.abs(point - geometry.anchor);
+      if (current < distance) { distance = current; index = i; }
+    });
+    return { index, distance, geometry };
+  }
+
+  function detentDocumentTop(index) {
+    const chapter = chapters[index];
+    if (!chapter) return 0;
+    const geometry = snapGeometry();
+    const rect = chapter.getBoundingClientRect();
+    const point = geometry.mobile ? rect.top : rect.top + rect.height * 0.5;
+    return Math.max(0, window.scrollY + point - geometry.anchor);
+  }
+
+  function updateRootSnapMode() {
+    const first = detentDocumentTop(0);
+    const last = detentDocumentTop(chapters.length - 1);
+    // Enable mandatory snapping only between the first and last flavour stops.
+    // This lets the visitor scroll naturally into and out of the flavour story.
+    const shouldSnap = window.scrollY >= first - 1 && window.scrollY <= last + 1;
+    document.documentElement.classList.toggle('smer-flavour-snap', shouldSnap);
+  }
+
+  let rootSnapFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (rootSnapFrame) return;
+    rootSnapFrame = requestAnimationFrame(() => {
+      rootSnapFrame = 0;
+      updateRootSnapMode();
+    });
+  }, { passive: true });
+  updateRootSnapMode();
+
+  function scrollToDetent(index) {
+    const chapter = chapters[index];
+    if (!chapter) return;
+    const geometry = snapGeometry();
+    const rect = chapter.getBoundingClientRect();
+    const point = geometry.mobile ? rect.top : rect.top + rect.height * 0.5;
+    const target = Math.max(0, window.scrollY + point - geometry.anchor);
+    const token = ++manualSnapToken;
+    manualSnapInProgress = true;
+    document.documentElement.classList.add('smer-flavour-snap');
+    setActive(index);
+
+    let finished = false;
+    let fallbackTimer = 0;
+    const finish = () => {
+      if (finished || token !== manualSnapToken) return;
+      finished = true;
+      window.clearTimeout(fallbackTimer);
+      document.removeEventListener('scrollend', finish);
+      manualSnapInProgress = false;
+      const settled = nearestSnapPoint();
+      if (settled.distance < 90) setActive(settled.index);
+    };
+    document.addEventListener('scrollend', finish, { once: true });
+    window.scrollTo({ top: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    fallbackTimer = window.setTimeout(finish, 760);
+  }
+
+  let manualSnapToken = 0;
+  let wheelAccumulation = 0;
+  let wheelGestureLocked = false;
+  let wheelIdleTimer = 0;
+  let touchGesture = null;
+  let touchGestureLocked = false;
+
+  function scheduleWheelUnlock() {
+    window.clearTimeout(wheelIdleTimer);
+    wheelIdleTimer = window.setTimeout(() => {
+      wheelAccumulation = 0;
+      wheelGestureLocked = false;
+      wheelIdleTimer = 0;
+    }, 240);
+  }
+
+  function isFlavourStageInView() {
+    const rect = experience.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  }
+
+  function handleWheel(event) {
+    let delta = event.deltaY;
+    if (event.deltaMode === 1) delta *= 16;
+    else if (event.deltaMode === 2) delta *= window.innerHeight;
+    if (!delta) return;
+
+    // Catch a high-delta gesture that enters the story from above/below. Stop
+    // at the first/last flavour instead of letting one fling leap over the set.
+    const firstDetent = detentDocumentTop(0);
+    const lastDetent = detentDocumentTop(chapters.length - 1);
+    const proposedScrollY = window.scrollY + delta;
+    const enteringFromAbove = delta > 0 && window.scrollY < firstDetent - 1 && proposedScrollY >= firstDetent - 1;
+    const enteringFromBelow = delta < 0 && window.scrollY > lastDetent + 1 && proposedScrollY <= lastDetent + 1;
+    if ((enteringFromAbove || enteringFromBelow) && !manualSnapInProgress && !wheelGestureLocked) {
+      if (event.cancelable) event.preventDefault();
+      scheduleWheelUnlock();
+      wheelGestureLocked = true;
+      scrollToDetent(enteringFromAbove ? 0 : chapters.length - 1);
+      return;
+    }
+
+    if (!isFlavourStageInView()) return;
+    if (manualSnapInProgress) {
+      if (event.cancelable) event.preventDefault();
+      scheduleWheelUnlock();
+      return;
+    }
+    const snap = nearestSnapPoint();
+    // While free-scrolling into or out of the flavour area, let native scroll
+    // snap settle the page first. The detent controller takes over once locked.
+    if (snap.distance > 95) return;
+
+    const atTopEdge = snap.index === 0 && delta < 0;
+    const atBottomEdge = snap.index === chapters.length - 1 && delta > 0;
+    if ((atTopEdge || atBottomEdge) && !manualSnapInProgress && !wheelGestureLocked) return;
+
+    if (event.cancelable) event.preventDefault();
+    scheduleWheelUnlock();
+    if (manualSnapInProgress || wheelGestureLocked) return;
+
+    wheelAccumulation += delta;
+    if (Math.abs(wheelAccumulation) < 28) return;
+    const direction = Math.sign(wheelAccumulation);
+    wheelAccumulation = 0;
+    const next = Math.max(0, Math.min(chapters.length - 1, snap.index + direction));
+    if (next === snap.index) return;
+    wheelGestureLocked = true;
+    scrollToDetent(next);
+  }
+
+  function handleTouchStart(event) {
+    if (event.touches.length !== 1 || !isFlavourStageInView()) {
+      touchGesture = null;
+      return;
+    }
+    const touch = event.touches[0];
+    if (manualSnapInProgress) {
+      touchGesture = { x: touch.clientX, y: touch.clientY, index: active, direction: 0, allowNative: false, blocked: true };
+      return;
+    }
+    const snap = nearestSnapPoint();
+    if (snap.distance > 95) { touchGesture = null; return; }
+    touchGesture = { x: touch.clientX, y: touch.clientY, index: snap.index, direction: 0, allowNative: false, blocked: false };
+  }
+
+  function handleTouchMove(event) {
+    if (!touchGesture || event.touches.length !== 1) return;
+    if (manualSnapInProgress || touchGestureLocked || touchGesture.blocked) {
+      if (event.cancelable) event.preventDefault();
+      return;
+    }
+    const touch = event.touches[0];
+    const dx = touch.clientX - touchGesture.x;
+    const dy = touchGesture.y - touch.clientY; // finger up = next flavour
+    if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+      touchGesture.allowNative = true;
+      return;
+    }
+    if (Math.abs(dy) < 12) return;
+    const direction = dy > 0 ? 1 : -1;
+    const atTopEdge = touchGesture.index === 0 && direction < 0;
+    const atBottomEdge = touchGesture.index === chapters.length - 1 && direction > 0;
+    if ((atTopEdge || atBottomEdge) && !manualSnapInProgress) {
+      touchGesture.allowNative = true;
+      return;
+    }
+    touchGesture.direction = direction;
+    if (event.cancelable) event.preventDefault();
+  }
+
+  function handleTouchEnd(event) {
+    if (!touchGesture) return;
+    const gesture = touchGesture;
+    touchGesture = null;
+    if (gesture.allowNative || !gesture.direction || touchGestureLocked || manualSnapInProgress) return;
+    const changed = event.changedTouches && event.changedTouches[0];
+    if (changed && Math.abs(gesture.y - changed.clientY) < 38) return;
+    const next = Math.max(0, Math.min(chapters.length - 1, gesture.index + gesture.direction));
+    if (next === gesture.index) return;
+    touchGestureLocked = true;
+    scrollToDetent(next);
+    window.setTimeout(() => { touchGestureLocked = false; }, 760);
+  }
+
+  window.addEventListener('wheel', handleWheel, { passive: false, capture: true });
+  window.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
+  window.addEventListener('touchmove', handleTouchMove, { passive: false, capture: true });
+  window.addEventListener('touchend', handleTouchEnd, { passive: true, capture: true });
+  window.addEventListener('touchcancel', () => { touchGesture = null; }, { passive: true, capture: true });
 
   setActive(0, true);
 
   document.querySelectorAll('[data-go-flavour]').forEach(card => {
     card.addEventListener('click', () => {
       const index = Number(card.dataset.goFlavour);
-      setActive(index);
-      chapters[index]?.scrollIntoView({behavior:'smooth', block:'center'});
+      const chapter = chapters[index];
+      if (!chapter) return;
+      chapter.scrollIntoView({behavior:'smooth', block:window.matchMedia('(max-width:760px)').matches ? 'start' : 'center'});
     });
   });
 
